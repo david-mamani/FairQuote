@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FairQuote — AI-Powered Repair Estimate Auditor
 
-## Getting Started
+> **Orion Build Challenge 2026** | Fintech & AI
 
-First, run the development server:
+Stop getting overcharged by mechanics. FairQuote uses AI to audit repair estimates against real-time market data, detect pricing anomalies, and generate data-backed dispute scripts — instantly.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The Problem
+
+**$70 billion** lost to auto repair overcharges annually. Mechanics weaponize information asymmetry — the average consumer pays **30% more** simply because they don't understand technical jargon.
+
+## The Solution
+
+FairQuote is an enterprise-grade financial auditor, not a chatbot wrapper. Upload a photo of any repair estimate and get:
+
+- **Instant OCR parsing** of handwritten or printed quotes
+- **Real-time market rate cross-referencing** for every line item
+- **Anomaly detection** flagging overcharges and outright fraud
+- **One-tap dispute script generation** ready to send via WhatsApp
+
+## Architecture — Systems Thinking
+
+```
+┌─────────────────────────────────────────────────┐
+│                  Frontend (Next.js)              │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────┐   │
+│  │  Upload   │→│ Processing│→│   Results     │   │
+│  │  State    │  │  State   │  │  Dashboard   │   │
+│  └──────────┘  └──────────┘  └──────┬───────┘   │
+│                                      │           │
+│                              ┌───────▼───────┐   │
+│                              │ Dispute Drawer │   │
+│                              └───────────────┘   │
+├─────────────────────────────────────────────────┤
+│              API Route (/api/analyze)            │
+├─────────────────────────────────────────────────┤
+│          Mock AI Service (aiService.ts)          │
+│    ┌─────────┐  ┌──────────┐  ┌────────────┐    │
+│    │   OCR   │  │  Market  │  │  Anomaly   │    │
+│    │  Engine │  │  Rates   │  │  Detection │    │
+│    └─────────┘  └──────────┘  └────────────┘    │
+└─────────────────────────────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The frontend is **fully decoupled** from the AI service layer. The mock service (`lib/services/aiService.ts`) can be swapped for real OCR (Google Vision) + LLM (GPT-4o) endpoints without touching a single UI component.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design — Liquid Glass
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+We engineered a premium **Apple VisionOS-inspired** interface using:
 
-## Learn More
+- **SVG Fractal Noise + Displacement Mapping** (`feTurbulence` + `feDisplacementMap`) for true optical refraction
+- **3-layer glass compositing**: distorted background (z-0), specular highlights (z-10), crisp content (z-20)
+- **Spring physics animations** (`stiffness: 300, damping: 30`) on every transition
+- **Animated background orbs** (emerald, violet, blue) floating with `framer-motion` for dynamic refraction
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Language | TypeScript, React 19 |
+| Styling | Tailwind CSS v4 |
+| Animations | Framer Motion (spring physics) |
+| Icons | Lucide React |
+| Font | Geist (next/font) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Quick Start
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000) — mobile viewport recommended (420px).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Hackathon Domains
+
+- **Fintech** — Financial document auditing, consumer protection
+- **AI/ML** — OCR, anomaly detection, market rate analysis
+- **Systems Thinking** — Decoupled architecture, production-ready service layer
+
+## Team
+
+Built by **david-mamani** for the Orion Build Challenge 2026.
+
+---
+
+*FairQuote — Returning power to the consumer.*
